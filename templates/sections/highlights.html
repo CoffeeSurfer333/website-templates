@@ -1,0 +1,42 @@
+<!-- SECTION: highlights
+     Use on: every site. Three reasons to choose this business.
+     Icons are emoji so there is no icon-font dependency. -->
+
+<!-- STYLE -->
+.highlights .grid { margin-top: 0; }
+.highlight { text-align: left; }
+.highlight .icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3rem; height: 3rem; margin-bottom: 1rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  font-size: 1.5rem;
+}
+.highlight h3 { margin-bottom: .5rem; }
+.highlight p { color: var(--text-muted); }
+<!-- /STYLE -->
+
+<!-- MARKUP -->
+<section class="section highlights" id="why">
+  <div class="wrap">
+    <div class="grid grid--3">
+      <!-- repeat: one .card per highlight, 3 is the sweet spot -->
+      <div class="card highlight reveal">
+        <span class="icon" aria-hidden="true">{{HIGHLIGHT_1_ICON}}</span>
+        <h3>{{HIGHLIGHT_1_TITLE}}</h3>
+        <p>{{HIGHLIGHT_1_BODY}}</p>
+      </div>
+      <div class="card highlight reveal">
+        <span class="icon" aria-hidden="true">{{HIGHLIGHT_2_ICON}}</span>
+        <h3>{{HIGHLIGHT_2_TITLE}}</h3>
+        <p>{{HIGHLIGHT_2_BODY}}</p>
+      </div>
+      <div class="card highlight reveal">
+        <span class="icon" aria-hidden="true">{{HIGHLIGHT_3_ICON}}</span>
+        <h3>{{HIGHLIGHT_3_TITLE}}</h3>
+        <p>{{HIGHLIGHT_3_BODY}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /MARKUP -->

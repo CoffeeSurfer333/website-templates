@@ -1,0 +1,35 @@
+<!-- SECTION: faq
+     Use on: services businesses, clinics, trades — anywhere the phone rings
+     with the same five questions. Native <details>, no JS. -->
+
+<!-- STYLE -->
+.faq__list { max-width: 48rem; margin-inline: auto; }
+.faq__item { border-bottom: 1px solid var(--border); }
+.faq__item summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.25rem 0; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; color: var(--brand); font-size: 1.5rem; line-height: 1; transition: transform .2s ease; }
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__item p { padding-bottom: 1.25rem; color: var(--text-muted); }
+<!-- /STYLE -->
+
+<!-- MARKUP -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">{{FAQ_EYEBROW}}</span>
+      <h2>{{FAQ_HEADLINE}}</h2>
+    </div>
+    <div class="faq__list reveal">
+      <!-- repeat: one <details> per question, 4-6 total -->
+      <details class="faq__item">
+        <summary>{{FAQ_QUESTION}}</summary>
+        <p>{{FAQ_ANSWER}}</p>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- /MARKUP -->

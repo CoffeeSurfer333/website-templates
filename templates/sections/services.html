@@ -1,0 +1,38 @@
+<!-- SECTION: services
+     Use on: contractors, trades, salons, clinics, legal, accounting, agencies.
+     "Starting at" pricing builds trust without boxing the owner in. -->
+
+<!-- STYLE -->
+.service { display: flex; flex-direction: column; gap: .75rem; }
+.service h3 { margin: 0; }
+.service p { color: var(--text-muted); flex: 1; }
+.service .price { font-weight: 800; color: var(--brand); font-size: 1.05rem; }
+.service ul { margin: 0; padding-left: 1.1rem; color: var(--text-muted); display: grid; gap: .35rem; font-size: .95rem; }
+.service .link { margin-top: .5rem; font-weight: 700; text-decoration: none; color: var(--brand); }
+.service .link:hover { text-decoration: underline; }
+<!-- /STYLE -->
+
+<!-- MARKUP -->
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{{SERVICES_EYEBROW}}</span>
+      <h2>{{SERVICES_HEADLINE}}</h2>
+      <p class="lead">{{SERVICES_LEAD}}</p>
+    </div>
+    <div class="grid grid--3">
+      <!-- repeat: one .card.service per offering, 3-6 total -->
+      <article class="card service reveal">
+        <h3>{{SERVICE_TITLE}}</h3>
+        <p class="price">{{SERVICE_PRICE}}</p>
+        <p>{{SERVICE_BODY}}</p>
+        <ul>
+          <li>{{SERVICE_BULLET_1}}</li>
+          <li>{{SERVICE_BULLET_2}}</li>
+        </ul>
+        <a class="link" href="#contact">{{SERVICE_CTA}} &rarr;</a>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- /MARKUP -->

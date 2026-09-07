@@ -1,0 +1,43 @@
+<!-- SECTION: menu
+     Use on: cafe, bakery, restaurant, bar, food truck, juice bar.
+     Prices are plain text so the owner can edit them without touching CSS. -->
+
+<!-- STYLE -->
+.menu__groups { display: grid; gap: clamp(2rem, 5vw, 3.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.menu__group h3 {
+  padding-bottom: .75rem; margin-bottom: 1.25rem;
+  border-bottom: 2px solid var(--brand);
+  font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase;
+}
+.menu__item { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; padding-block: .85rem; }
+.menu__item + .menu__item { border-top: 1px solid var(--border); }
+.menu__item .name { font-weight: 700; }
+.menu__item .price { font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+.menu__item .desc { grid-column: 1 / -1; color: var(--text-muted); font-size: .95rem; }
+.menu__footnote { margin-top: 2.5rem; color: var(--text-muted); font-size: .95rem; }
+<!-- /STYLE -->
+
+<!-- MARKUP -->
+<section class="section menu" id="menu">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">{{MENU_EYEBROW}}</span>
+      <h2>{{MENU_HEADLINE}}</h2>
+      <p class="lead">{{MENU_LEAD}}</p>
+    </div>
+    <div class="menu__groups">
+      <!-- repeat: one .menu__group per category (Espresso, Pour Over, Food...) -->
+      <div class="menu__group reveal">
+        <h3>{{MENU_GROUP_1_TITLE}}</h3>
+        <!-- repeat: one .menu__item per line. Drop .desc when the name says it all. -->
+        <div class="menu__item">
+          <span class="name">{{ITEM_NAME}}</span>
+          <span class="price">{{ITEM_PRICE}}</span>
+          <span class="desc">{{ITEM_DESC}}</span>
+        </div>
+      </div>
+    </div>
+    <p class="menu__footnote">{{MENU_FOOTNOTE}}</p>
+  </div>
+</section>
+<!-- /MARKUP -->

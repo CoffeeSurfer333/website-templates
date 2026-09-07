@@ -1,0 +1,23 @@
+<!-- SECTION: cta-band
+     Use on: any site, placed right before the footer. One decision, one
+     button — this is the last thing a visitor reads. -->
+
+<!-- STYLE -->
+.cta-band { background: var(--brand); color: var(--brand-ink); }
+.cta-band .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.cta-band h2 { max-width: 22ch; }
+.cta-band p { margin-top: .5rem; opacity: .85; max-width: 40ch; }
+.cta-band .btn { background: var(--brand-ink); color: var(--brand); border-color: var(--brand-ink); }
+<!-- /STYLE -->
+
+<!-- MARKUP -->
+<section class="section cta-band">
+  <div class="wrap inner">
+    <div>
+      <h2>{{CTA_HEADLINE}}</h2>
+      <p>{{CTA_SUBHEAD}}</p>
+    </div>
+    <a class="btn" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+  </div>
+</section>
+<!-- /MARKUP -->

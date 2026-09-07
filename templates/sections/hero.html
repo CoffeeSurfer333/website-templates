@@ -1,0 +1,39 @@
+<!-- SECTION: hero
+     Use on: every site (always first).
+     Swap {{HERO_IMAGE}} for a real photo path, or delete the --hero-image
+     line and the gradient alone carries it. Never hotlink stock photos. -->
+
+<!-- STYLE -->
+.hero {
+  position: relative;
+  padding-block: clamp(3.5rem, 10vw, 7rem) clamp(3rem, 7vw, 5rem);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent), var(--bg)),
+    var(--hero-image, radial-gradient(120% 90% at 70% 10%, color-mix(in srgb, var(--brand) 28%, transparent), transparent 60%)),
+    var(--bg-alt);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+.hero__inner { max-width: 40rem; }
+.hero h1 { margin-bottom: 1.25rem; }
+.hero p { color: var(--text-muted); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 34rem; }
+.hero .btn-row { margin-top: 2rem; }
+.hero__note { margin-top: 1.5rem; font-size: .9rem; color: var(--text-muted); }
+.hero__note strong { color: var(--text); }
+<!-- /STYLE -->
+
+<!-- MARKUP -->
+<section class="hero" id="top" style="--hero-image: url('{{HERO_IMAGE}}')">
+  <div class="wrap hero__inner">
+    <span class="eyebrow">{{HERO_EYEBROW}}</span>
+    <h1>{{HERO_HEADLINE}}</h1>
+    <p>{{HERO_SUBHEAD}}</p>
+    <div class="btn-row">
+      <a class="btn" href="{{HERO_CTA_HREF}}">{{HERO_CTA_LABEL}}</a>
+      <a class="btn btn--ghost" href="{{HERO_CTA2_HREF}}">{{HERO_CTA2_LABEL}}</a>
+    </div>
+    <p class="hero__note">{{HERO_NOTE}}</p>
+  </div>
+</section>
+<!-- /MARKUP -->
