@@ -1,0 +1,46 @@
+<!-- SECTION: hours-location
+     Use on: any business with a front door. This is the most-visited part
+     of a local site — put it above the contact form, not below it. -->
+
+<!-- STYLE -->
+.visit .inner { display: grid; gap: clamp(2rem, 5vw, 3.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.hours { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.hours li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+.hours li + li { border-top: 1px solid var(--border); }
+.hours .day { font-weight: 700; }
+.hours .time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.hours li[data-closed] .time { color: var(--text-muted); opacity: .7; }
+.visit__map {
+  border: 0; width: 100%; aspect-ratio: 4 / 3; min-height: 18rem;
+  border-radius: var(--radius); background: var(--bg-alt);
+}
+.visit address { font-style: normal; margin-top: 1.5rem; color: var(--text-muted); }
+.visit address strong { display: block; color: var(--text); font-size: 1.05rem; margin-bottom: .25rem; }
+<!-- /STYLE -->
+
+<!-- MARKUP -->
+<section class="section section--alt visit" id="visit">
+  <div class="wrap inner">
+    <div class="reveal">
+      <span class="eyebrow">{{VISIT_EYEBROW}}</span>
+      <h2>{{VISIT_HEADLINE}}</h2>
+      <address>
+        <strong>{{ADDRESS_LINE_1}}</strong>
+        {{ADDRESS_LINE_2}}<br>
+        <a href="{{MAP_URL}}" target="_blank" rel="noopener">Get directions &rarr;</a>
+      </address>
+      <ul class="hours">
+        <!-- repeat: one li per day. Add data-closed to days you are shut. -->
+        <li><span class="day">{{DAY}}</span><span class="time">{{HOURS}}</span></li>
+      </ul>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn" href="tel:{{PHONE_RAW}}">Call {{PHONE}}</a>
+      </div>
+    </div>
+    <!-- Replace src with the "Embed a map" iframe URL from Google Maps.
+         Delete this whole <iframe> if you would rather not load Google. -->
+    <iframe class="visit__map reveal" src="{{MAP_EMBED_URL}}" title="Map to {{BUSINESS_NAME}}"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</section>
+<!-- /MARKUP -->

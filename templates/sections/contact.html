@@ -1,0 +1,63 @@
+<!-- SECTION: contact
+     Use on: every site. Call and email come first because they work with
+     zero setup; the form is a bonus that needs an endpoint.
+
+     Wiring the form — pick one and put it in {{FORM_ENDPOINT}}:
+       1. Formspree     action="https://formspree.io/f/XXXX"  (free tier, 2 min)
+       2. Netlify Forms action="/" plus  netlify  on the <form> tag
+       3. No backend    delete the <form> block entirely — the call/email
+                        buttons above it still do the job -->
+
+<!-- STYLE -->
+.contact .inner { display: grid; gap: clamp(2rem, 5vw, 3.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.contact__direct { display: grid; gap: 1rem; margin-top: 1.75rem; }
+.contact__direct a {
+  display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.35rem;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); text-decoration: none; font-weight: 700;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.contact__direct a:hover { border-color: var(--brand); transform: translateY(-2px); }
+.contact__direct .ico { font-size: 1.35rem; }
+.contact__direct small { display: block; font-weight: 500; color: var(--text-muted); }
+.field { display: grid; gap: .4rem; margin-bottom: 1.1rem; }
+.field label { font-weight: 700; font-size: .9rem; }
+.field input, .field textarea {
+  width: 100%; padding: .85rem 1rem;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--bg); color: var(--text); font: inherit;
+}
+.field textarea { min-height: 8rem; resize: vertical; }
+.field input:focus-visible, .field textarea:focus-visible { border-color: var(--brand); }
+<!-- /STYLE -->
+
+<!-- MARKUP -->
+<section class="section contact" id="contact">
+  <div class="wrap inner">
+    <div class="reveal">
+      <span class="eyebrow">{{CONTACT_EYEBROW}}</span>
+      <h2>{{CONTACT_HEADLINE}}</h2>
+      <p class="lead">{{CONTACT_LEAD}}</p>
+      <div class="contact__direct">
+        <a href="tel:{{PHONE_RAW}}"><span class="ico" aria-hidden="true">&#128222;</span><span>{{PHONE}}<small>{{PHONE_NOTE}}</small></span></a>
+        <a href="mailto:{{EMAIL}}"><span class="ico" aria-hidden="true">&#9993;</span><span>{{EMAIL}}<small>{{EMAIL_NOTE}}</small></span></a>
+      </div>
+    </div>
+    <form class="card reveal" action="{{FORM_ENDPOINT}}" method="POST">
+      <div class="field">
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="cf-msg">{{FORM_MESSAGE_LABEL}}</label>
+        <textarea id="cf-msg" name="message" required></textarea>
+      </div>
+      <button class="btn" type="submit" style="width:100%">{{FORM_SUBMIT_LABEL}}</button>
+    </form>
+  </div>
+</section>
+<!-- /MARKUP -->

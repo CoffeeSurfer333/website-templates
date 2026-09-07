@@ -1,0 +1,149 @@
+/* ============================================================================
+   THEME PRESETS
+   Pick one block, paste it into base.html at {{THEME_TOKENS}}.
+   Every theme defines the same token names, so sections never need editing.
+
+   Also set {{THEME_COLOR}} in base.html to the theme's --brand value.
+   ========================================================================= */
+
+
+/* --- warm-roast ------------------------------------------------------------
+   Dark, amber, cosy. Coffee shops, bakeries, BBQ, wine bars, pizzerias.     */
+:root {
+  --bg: #0f0d0b;
+  --bg-alt: #17130f;
+  --surface: #1e1814;
+  --text: #f6f1ea;
+  --text-muted: #b3a494;
+  --brand: #d97706;
+  --brand-ink: #1a1208;
+  --accent: #7dd3a0;
+  --border: #2c241d;
+  --border-strong: #43372c;
+  --font-display: "Georgia", "Iowan Old Style", "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius: 16px;
+  --radius-pill: 999px;
+  --shadow: 0 18px 40px -24px rgba(0,0,0,.85);
+  --wrap: 1120px;
+  --section-y: clamp(3.5rem, 8vw, 6rem);
+}
+
+
+/* --- steel-trade -----------------------------------------------------------
+   Dark slate + safety orange. Contractors, roofing, HVAC, auto, welding,
+   landscaping, equipment rental. Reads "we show up and do the work."       */
+:root {
+  --bg: #0d1117;
+  --bg-alt: #141b24;
+  --surface: #1a232e;
+  --text: #eef2f6;
+  --text-muted: #94a3b3;
+  --brand: #f97316;
+  --brand-ink: #12181f;
+  --accent: #38bdf8;
+  --border: #223041;
+  --border-strong: #35485e;
+  --font-display: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius: 8px;
+  --radius-pill: 6px;
+  --shadow: 0 18px 40px -24px rgba(0,0,0,.8);
+  --wrap: 1160px;
+  --section-y: clamp(3.5rem, 8vw, 6rem);
+}
+
+
+/* --- fresh-market ----------------------------------------------------------
+   Light, green, airy. Grocers, florists, farm stands, yoga, wellness, pets. */
+:root {
+  --bg: #fbfaf7;
+  --bg-alt: #f2f0e9;
+  --surface: #ffffff;
+  --text: #1c2119;
+  --text-muted: #5f6b5a;
+  --brand: #2f7d4f;
+  --brand-ink: #ffffff;
+  --accent: #d97706;
+  --border: #e2e0d6;
+  --border-strong: #c8c5b6;
+  --font-display: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius: 14px;
+  --radius-pill: 999px;
+  --shadow: 0 16px 36px -26px rgba(28,33,25,.45);
+  --wrap: 1100px;
+  --section-y: clamp(3.5rem, 8vw, 6rem);
+}
+
+
+/* --- clean-clinic ----------------------------------------------------------
+   Light, blue, credible. Dental, medical, legal, accounting, insurance,
+   financial advisors, IT services.                                          */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f4f7fb;
+  --surface: #ffffff;
+  --text: #101a26;
+  --text-muted: #55677d;
+  --brand: #1d63c9;
+  --brand-ink: #ffffff;
+  --accent: #0f9d8f;
+  --border: #e1e8f0;
+  --border-strong: #c3d0de;
+  --font-display: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius: 12px;
+  --radius-pill: 8px;
+  --shadow: 0 16px 36px -26px rgba(16,26,38,.35);
+  --wrap: 1120px;
+  --section-y: clamp(3.5rem, 8vw, 6rem);
+}
+
+
+/* --- studio-mono -----------------------------------------------------------
+   Light, near-black, editorial. Photographers, designers, salons, barbers,
+   architects, tattoo studios, boutiques.                                    */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f3f3f1;
+  --surface: #ffffff;
+  --text: #111111;
+  --text-muted: #6b6b68;
+  --brand: #111111;
+  --brand-ink: #ffffff;
+  --accent: #c2410c;
+  --border: #e6e6e2;
+  --border-strong: #cfcfc9;
+  --font-display: "Helvetica Neue", Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius: 2px;
+  --radius-pill: 2px;
+  --shadow: 0 16px 36px -28px rgba(0,0,0,.4);
+  --wrap: 1080px;
+  --section-y: clamp(4rem, 9vw, 7rem);
+}
+
+
+/* --- night-venue -----------------------------------------------------------
+   Dark, high-contrast, loud. Bars, clubs, music venues, gyms, event spaces,
+   food trucks.                                                              */
+:root {
+  --bg: #08070c;
+  --bg-alt: #100e18;
+  --surface: #171426;
+  --text: #f4f2ff;
+  --text-muted: #a49dbd;
+  --brand: #e11d74;
+  --brand-ink: #ffffff;
+  --accent: #fbbf24;
+  --border: #241f38;
+  --border-strong: #3b3355;
+  --font-display: "Helvetica Neue", Arial Black, Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius: 10px;
+  --radius-pill: 999px;
+  --shadow: 0 20px 44px -24px rgba(0,0,0,.9);
+  --wrap: 1140px;
+  --section-y: clamp(3.5rem, 8vw, 6rem);
+}

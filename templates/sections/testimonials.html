@@ -1,0 +1,31 @@
+<!-- SECTION: testimonials
+     Use on: every site that has real reviews. Never invent quotes —
+     if the owner has none yet, leave this section out. -->
+
+<!-- STYLE -->
+.quote { display: flex; flex-direction: column; gap: 1rem; }
+.quote blockquote { margin: 0; font-size: 1.05rem; }
+.quote blockquote::before { content: "\201C"; display: block; font-family: var(--font-display); font-size: 3rem; line-height: .6; color: var(--brand); margin-bottom: .5rem; }
+.quote .stars { color: var(--accent); letter-spacing: .1em; font-size: .95rem; }
+.quote .who { margin-top: auto; font-weight: 700; }
+.quote .who small { display: block; font-weight: 500; color: var(--text-muted); }
+<!-- /STYLE -->
+
+<!-- MARKUP -->
+<section class="section testimonials" id="reviews">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">{{REVIEWS_EYEBROW}}</span>
+      <h2>{{REVIEWS_HEADLINE}}</h2>
+    </div>
+    <div class="grid grid--3">
+      <!-- repeat: one .card.quote per review, 3 is plenty -->
+      <figure class="card quote reveal">
+        <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <blockquote>{{REVIEW_TEXT}}</blockquote>
+        <figcaption class="who">{{REVIEW_AUTHOR}}<small>{{REVIEW_SOURCE}}</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<!-- /MARKUP -->

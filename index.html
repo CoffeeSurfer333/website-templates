@@ -1,100 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Robert's Coffee Cafe</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>website-templates — sites built by the site-builder skill</title>
+<meta name="description" content="Say what you want to build. The site-builder skill runs the intake, picks a theme, and writes a finished single-file website.">
+<meta name="theme-color" content="#d97706">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>">
+<style>
+:root {
+  --bg: #0f0d0b; --bg-alt: #17130f; --surface: #1e1814;
+  --text: #f6f1ea; --text-muted: #b3a494;
+  --brand: #d97706; --brand-ink: #1a1208;
+  --border: #2c241d; --border-strong: #43372c;
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --wrap: 900px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 2rem); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: 1.35rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #0a0a0a;
-            color: #fff;
-            line-height: 1.6;
-        }
+header { padding-block: clamp(3.5rem, 10vw, 6rem) clamp(2.5rem, 6vw, 4rem); border-bottom: 1px solid var(--border); }
+.eyebrow { display: inline-block; margin-bottom: .9rem; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+header p { margin-top: 1.25rem; color: var(--text-muted); font-size: 1.15rem; max-width: 42ch; }
 
-        .hero {
-            text-align: center;
-            padding: 4rem 2rem;
-            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
-        }
+.say { margin-top: 2rem; padding: 1.25rem 1.4rem; background: var(--bg-alt); border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: 10px; }
+.say code { font-family: var(--mono); font-size: .95rem; color: var(--text); }
+.say .prompt { color: var(--brand); font-weight: 700; }
+.say small { display: block; margin-top: .6rem; color: var(--text-muted); }
 
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            margin-bottom: 1rem;
-        }
+section { padding-block: clamp(2.5rem, 7vw, 4rem); }
+section + section { border-top: 1px solid var(--border); }
+.section-title { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.5rem; }
 
-        .tagline {
-            font-size: 1.35rem;
-            color: #ffffff;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
+.sites { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); list-style: none; padding: 0; }
+.sites a {
+  display: block; height: 100%; padding: 1.5rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  text-decoration: none; transition: border-color .15s ease, transform .15s ease;
+}
+.sites a:hover { border-color: var(--brand); transform: translateY(-2px); }
+.sites .mark { font-size: 1.75rem; display: block; margin-bottom: .75rem; }
+.sites p { margin-top: .4rem; color: var(--text-muted); font-size: .95rem; }
+.sites .tag { display: inline-block; margin-top: 1rem; padding: .2rem .6rem; border-radius: 999px; background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--brand); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 
-        .subtitle {
-            color: #f0f0f0;
-            margin-bottom: 3rem;
-            font-size: 1rem;
-            line-height: 1.8;
-            margin-top: 0.5rem;
-        }
+.parts { display: grid; gap: .6rem; list-style: none; padding: 0; }
+.parts li { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: .25rem 1.25rem; padding-block: .7rem; }
+.parts li + li { border-top: 1px solid var(--border); }
+.parts code { font-family: var(--mono); font-size: .9rem; color: var(--brand); word-break: break-all; }
+.parts span { color: var(--text-muted); font-size: .95rem; }
+@media (max-width: 620px) { .parts li { grid-template-columns: 1fr; } }
 
-        .subtitle strong {
-            color: #d97706;
-        }
+footer { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: .9rem; }
+</style>
+</head>
+<body>
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
+<header>
+  <div class="wrap">
+    <span class="eyebrow">website-templates</span>
+    <h1>Say what you want to build.</h1>
+    <p>The <code>site-builder</code> skill runs the intake, picks a theme, assembles the page, and writes a finished website you can publish the same day.</p>
+    <div class="say">
+      <code><span class="prompt">&gt;</span> a site for my coffee shop</code>
+      <small>That is the whole input. Everything below came out of it.</small>
+    </div>
+  </div>
+</header>
 
-        .tabs {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            margin-bottom: 3rem;
-        }
+<section>
+  <div class="wrap">
+    <h2 class="section-title">Sites built here</h2>
+    <ul class="sites">
+      <li>
+        <a href="sites/roberts-coffee-cafe/index.html">
+          <span class="mark" aria-hidden="true">☕</span>
+          <h2>Robert's Coffee Cafe</h2>
+          <p>Menu, story, hours and directions. Roasting-on-site is the whole pitch.</p>
+          <span class="tag">warm-roast</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
 
-        .tab {
-            padding: 0.75rem 2rem;
-            background: transparent;
-            border: none;
-            color: #999;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            border-bottom: 2px solid transparent;
-            transition: all 0.3s;
-        }
+<section>
+  <div class="wrap">
+    <h2 class="section-title">What's in the box</h2>
+    <ul class="parts">
+      <li><code>.claude/skills/site-builder/</code><span>The skill: intake questions, theme and section picking, assembly steps, the pre-flight checklist.</span></li>
+      <li><code>templates/base.html</code><span>The shell — design tokens, header, footer, mobile nav, scroll reveals. No dependencies.</span></li>
+      <li><code>templates/themes.css</code><span>Six palettes, one per kind of business. Same token names, so sections never change.</span></li>
+      <li><code>templates/sections/</code><span>Eleven sections. Each one carries its own markup and its own CSS.</span></li>
+      <li><code>sites/</code><span>Finished sites. One folder, one <code>index.html</code>, nothing to build.</span></li>
+    </ul>
+  </div>
+</section>
 
-        .tab.active {
-            color: #fff;
-            border-bottom-color: #d97706;
-        }
+<footer>
+  <div class="wrap">
+    Every site here is a single HTML file with no build step, no framework, and nothing loaded from a CDN — so the owner can change a price without calling a developer.
+  </div>
+</footer>
 
-        .recipes-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        @media (max-width: 768px) {
-            .recipes-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .recipe-card {
-            background: #1a1a1a;
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
+</body>
+</html>
